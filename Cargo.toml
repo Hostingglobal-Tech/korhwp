@@ -1,0 +1,22 @@
+[package]
+name = "korhwp"
+version = "0.1.0"
+edition = "2021"
+description = "HWPX (KS X 6101) to Markdown converter — pure Rust CLI"
+license = "MIT"
+repository = "https://github.com/Hostingglobal-Tech/korhwp"
+readme = "README.md"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+anyhow = "1"
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
+quick-xml = "0.36"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+opt-level = "z"
+lto = true
+strip = true
+codegen-units = 1
